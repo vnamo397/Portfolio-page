@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landscapes Photography - Vorrawat Vettayavong</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #1a1a1a; color: white; font-family: Arial, sans-serif; }
+        header { position: fixed; top: 0; width: 100%; background: transparent; z-index: 1000; transition: background 0.3s ease; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: white; transition: transform 0.3s ease; }
+        .logo:hover { transform: scale(1.05); }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 2rem; }
+        nav ul li a { text-decoration: none; color: white; transition: all 0.3s ease; }
+        nav ul li a:hover { color: #46ff8a; transform: translateY(-2px); }
+        footer { text-align: center; padding: 2rem; background: #1a1a1a; color: white; }
+        
+        /* Page animations */
+        section { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Lightbox styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox.active { display: flex; opacity: 1; }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            animation: zoomIn 0.3s ease;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        .lightbox-close:hover { transform: rotate(90deg); }
+        .gallery-img { cursor: pointer; transition: all 0.4s ease; }
+        .gallery-img:hover { transform: scale(1.08); filter: brightness(1.1); }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <header>
+        <nav>
+            <div class="logo" style="color: white;">vorrawat vettayavong</div>
+            <ul>
+                <li><a href="index.html#home" style="color: white;">Home</a></li>
+                <li><a href="index.html#about" style="color: white;">About</a></li>
+                <li><a href="index.html#projects" style="color: white;">Projects</a></li>
+                <li><a href="index.html#contact" style="color: white;">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="min-height: 100vh; padding-top: 100px; background: #1a1a1a;">
+        <div class="w-full max-w-7xl mx-auto px-5">
+            <div class="mb-4">
+                <span class="text-sm uppercase tracking-widest text-gray-500">Photography</span>
+            </div>
+            
+            <div class="mb-8">
+                <a href="index.html#projects" class="text-lg text-gray-400 hover:text-white transition">← Back to Projects</a>
+            </div>
+            
+            <h1 class="text-6xl font-semibold tracking-tighter leading-none mb-6 text-white">
+                Street Photography
+            </h1>
+            
+            <p class="text-2xl lg:text-3xl max-w-3xl mb-8 text-gray-300" style="white-space: nowrap;">
+                Capturing candid moments and urban life that tell a story.
+            </p>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20">
+                <!-- First Photo -->
+                <div class="w-full rounded-lg overflow-hidden shadow-2xl" style="background: white;">
+                    <img src="street1.jpg" alt="Street" class="gallery-img" style="width: 100%; height: 250px; display: block; object-fit: cover;">
+                </div>
+                <!-- Second Photo -->
+                <div class="w-full rounded-lg overflow-hidden shadow-2xl" style="background: white;">
+                    <img src="street2.jpg" alt="Street" class="gallery-img" style="width: 100%; height: 250px; display: block; object-fit: cover;">
+                </div>
+                <!-- Third Photo -->
+                <div class="w-full rounded-lg overflow-hidden shadow-2xl" style="background: white;">
+                    <img src="street3.jpg" alt="Street" class="gallery-img" style="width: 100%; height: 250px; display: block; object-fit: cover;">
+                </div>
+                <!-- Fourth Photo -->
+                <div class="w-full rounded-lg overflow-hidden shadow-2xl" style="background: white;">
+                    <img src="street4.jpg" alt="Street" class="gallery-img" style="width: 100%; height: 250px; display: block; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <footer style="background: #1a1a1a; color: white;">
+        <p>&copy; 2026 Vorrawat Vettayavong . All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Lightbox functionality
+        const galleryImages = document.querySelectorAll('.gallery-img');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        galleryImages.forEach(img => {
+            img.addEventListener('click', function() {
+                lightbox.classList.add('active');
+                lightboxImg.src = this.src;
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+        }
+
+        // Close lightbox when clicking outside the image
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

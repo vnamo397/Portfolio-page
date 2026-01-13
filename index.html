@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="cursor"></div>
+    <header>
+        <nav>
+            <div class="logo">vorrawat vettayavong</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-y-16 pt-100">
+            <div class="md:col-span-3">
+                <h1 id="hero-name" class="text-7xl font-semibold tracking-tighter leading-none gsap-fade-up" style="font-size: 8rem; margin-top: 6cm; translate: none; rotate: none; scale: none; opacity: 1; visibility: inherit; transform: translate(0px, 0px);"><span class="name">vorrawat vettayavong</span></h1>
+            </div>
+            <div class="md:col-span-3">
+                <p class="text-3xl lg:text-4xl max-w-2xl gsap-fade-up text-black" style="translate: none; rotate: none; scale: none; opacity: 1; visibility: inherit; transform: translate(0px, 0px);">I'm a <span id="typed-text"></span></p>
+            </div>
+            <div class="md:col-start-4 md:col-span-2 flex flex-col gap-8 text-lg text-black">
+                <p class="gsap-fade-up" style="translate: none; rotate: none; scale: none; opacity: 1; visibility: inherit; transform: translate(0px, 0px);">With a passion for capturing life's beautiful moments, I've had the privilege of photographing weddings, portraits, and landscapes.</p>
+                <p class="gsap-fade-up" style="translate: none; rotate: none; scale: none; opacity: 1; visibility: inherit; transform: translate(0px, 0px);">I transform visions into stunning photographs, all while paying attention to every detail.</p>
+            
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-y-16 pt-100 px-5">
+            <div class="md:col-span-1">
+                <h2 class="text-7xl font-semibold tracking-tighter leading-none fade-up" style="margin-top: 6cm; font-size: 8rem; text-align: left;">About Me</h2>
+                <p class="text-3xl lg:text-4xl fade-up" style="color: white;">Hello, I'm Vorrawat Vettayavong 👋 a student and photographer based in Thailand. I love to travel & captures precious memories.</p>
+            </div>
+            <div class="md:col-span-1 flex justify-center items-center" style="margin-top: 14rem;">
+                <img src="16-bit pixel art sty.png" alt="Vorrawat Vettayavong" class="w-full max-w-sm h-auto rounded-lg gsap-fade-up">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-y-16 pt-100 px-5">
+            <div class="md:col-span-1">
+                <h2 class="text-7xl font-semibold tracking-tighter leading-none fade-up" style="margin-top: 1cm; font-size: 8rem; text-align: left;">Projects</h2>
+                <p class="text-3xl lg:text-4xl fade-up" style="color: white;">Check out what I've been working on.</p>
+            </div>
+            <div class="md:col-span-1" style="margin-top: 14rem; margin-left: 4rem;">
+                <div class="space-y-12">
+                    <a href="street-photography.html" class="project-item block" style="padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.2); cursor: pointer;">
+                        <div class="text-sm mb-2" style="color: rgb(102, 106, 128);">01</div>
+                        <h3 class="text-5xl font-semibold mb-2 project-title" style="color: white;">Street photography</h3>
+                        <p style="color: rgb(174, 181, 213);">Capturing the magic of urban life and candid moments.</p>
+                    </a>
+                    <a href="portrait-photography.html" class="project-item block" style="padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.2); cursor: pointer;">
+                        <div class="text-sm mb-2" style="color: rgb(102, 106, 128);">02</div>
+                        <h3 class="text-5xl font-semibold mb-2 project-title" style="color: white;">Portrait photography</h3>
+                        <p style="color: rgb(174, 181, 213);">Professional headshots and personal portraits that showcase personality.</p>
+                    </a>
+                    <a href="landscapes-photography.html" class="project-item block">
+                        <div class="text-sm mb-2" style="color: rgb(102, 106, 128);">03</div>
+                        <h3 class="text-5xl font-semibold mb-2 project-title" style="color: white; white-space: nowrap;">Landscapes photography</h3>
+                        <p style="color: rgb(174, 181, 213);">Stunning natural scenes and outdoor adventures frozen in time.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="w-full max-w-7xl mx-auto px-5 flex flex-col items-center justify-center" style="min-height: 100vh;">
+            <h2 class="font-semibold text-center mb-12 gsap-fade-up" style="color: rgb(174, 174, 174); font-size: 4rem;">
+                Let's get to know<em style="font-style: italic; color: white;"> each other</em>
+            </h2>
+            <div class="flex gap-4">
+                <a href="mailto:your.email@example.com" class="px-8 py-4 bg-yellow-100 text-black font-medium rounded hover:bg-yellow-200 transition flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"/>
+                    </svg>
+                    Email Me
+                </a>
+                <a href="https://instagram.com" target="_blank" class="w-14 h-14 bg-white flex items-center justify-center rounded hover:bg-gray-100 transition">
+                    <img src="https://toppng.com/uploads/preview/instagram-logo-hd-11549539053fuhtfzlgvw.png" alt="Instagram" class="w-8 h-8">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Vorrawat Vettayavong . All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

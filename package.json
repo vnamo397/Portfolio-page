@@ -1,0 +1,9 @@
+{
+  "name": "vorrawat-vettayavong-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio page for Vorrawat Vettayavong",
+  "main": "index.html",
+  "keywords": ["portfolio", "webpage"],
+  "author": "Vorrawat Vettayavong",
+  "license": "MIT"
+}
